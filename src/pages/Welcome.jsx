@@ -1,6 +1,7 @@
 import { Button, Divider, Space } from "antd";
 import { useEffect, useState } from "react";
 import Service from "../components/Service";
+import LpgFeature from "../components/LpgFeature";
 import ContentImage from "../components/ContentImage";
 import "./welcome.css";
 import portraitImg from "/Portrait-3_bg.jpg";
@@ -71,6 +72,7 @@ function Welcome(props) {
         direction={isWide ? "horizontal" : "vertical"}
         className="service-containers"
       >
+        <LpgFeature />
         {data.map((service, i) => {
           return (
             <Service
