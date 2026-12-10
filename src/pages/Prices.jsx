@@ -6,17 +6,6 @@ import { useLocation } from "react-router-dom";
 import { loadCatalog } from "../api/catalog";
 import { useOnlineStatus } from "../hooks/useOnlineStatus";
 
-function formatUpdatedAt(date) {
-  if (!date) return null;
-  return new Date(date).toLocaleString("ru-RU", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
 function Prices() {
   const location = useLocation();
   const [categories, setCategories] = useState([]);
@@ -58,16 +47,6 @@ function Prices() {
       map.get(s.category_id).push(s);
     }
     return map;
-  }, [services]);
-
-  const lastUpdated = useMemo(() => {
-    if (!services.length) return null;
-    let max = null;
-    for (const s of services) {
-      if (!s.updated_at) continue;
-      if (!max || s.updated_at > max) max = s.updated_at;
-    }
-    return max;
   }, [services]);
 
   useEffect(() => {

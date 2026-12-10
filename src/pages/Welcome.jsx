@@ -1,11 +1,32 @@
 import { Button, Divider, Space } from "antd";
+import { useEffect, useState } from "react";
 import Service from "../components/Service";
 import ContentImage from "../components/ContentImage";
 import "./welcome.css";
 import portraitImg from "/Portrait-3_bg.jpg";
 import data from "../data/services.json";
 
+const WIDE_LAYOUT_QUERY = "(min-width: 701px)";
+
+function useWideLayout() {
+  const [isWide, setIsWide] = useState(
+    () => typeof window === "undefined" || window.matchMedia(WIDE_LAYOUT_QUERY).matches
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia(WIDE_LAYOUT_QUERY);
+    const update = () => setIsWide(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  return isWide;
+}
+
 function Welcome(props) {
+  const isWide = useWideLayout();
+
   return (
     <div className="Welcome Page">
       <div className="greeting">
@@ -47,7 +68,7 @@ function Welcome(props) {
       </Divider>
 
       <Space
-        direction={innerWidth > 700 ? "horizontal" : "vertical"}
+        direction={isWide ? "horizontal" : "vertical"}
         className="service-containers"
       >
         {data.map((service, i) => {

@@ -1,0 +1,10 @@
+# Normalize line endings on commit and in the working tree.
+* text=auto eol=lf
+
+# Explicitly binary assets must never be converted.
+*.webp binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webm binary
+*.pdf binary

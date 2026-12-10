@@ -12,6 +12,7 @@ dist
 dist-ssr
 .vite/
 .playwright-mcp/
+.serena/
 *.local
 .env
 
