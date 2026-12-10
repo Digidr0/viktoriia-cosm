@@ -8,6 +8,24 @@ import { loadCatalog } from "../api/catalog";
 import { useOnlineStatus } from "../hooks/useOnlineStatus";
 import { searchServices } from "../utils/serviceSearch";
 
+const WIDE_LAYOUT_QUERY = "(min-width: 701px)";
+
+function useWideLayout() {
+  const [isWide, setIsWide] = useState(
+    () => typeof window === "undefined" || window.matchMedia(WIDE_LAYOUT_QUERY).matches
+  );
+
+  useEffect(() => {
+    const media = window.matchMedia(WIDE_LAYOUT_QUERY);
+    const update = () => setIsWide(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  return isWide;
+}
+
 function Prices() {
   const location = useLocation();
   const [categories, setCategories] = useState([]);
@@ -17,6 +35,7 @@ function Prices() {
   const [reload, setReload] = useState(0);
   const [query, setQuery] = useState("");
   const online = useOnlineStatus();
+  const isWide = useWideLayout();
 
   useEffect(() => {
     let cancelled = false;
@@ -143,7 +162,7 @@ function Prices() {
           size="large"
           className="price-search-input"
           aria-label="Поиск по услугам"
-          placeholder="Найти процедуру — например, массаж или пилинг"
+          placeholder={isWide ? "Найти процедуру — например, массаж или пилинг" : "Найти процедуру"}
           prefix={<SearchOutlined className="price-search-icon" aria-hidden="true" />}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
