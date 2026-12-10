@@ -85,15 +85,17 @@
   width: 100%;
   border: none;
   border-radius: 20px;
-  background: #ffffff;
+  background: var(--bgclr);
   padding: 0.5em 1em;
-  box-shadow: -3px -3px 7px #ffffff, 3px 3px 6px var(--bgclr2);
+  box-shadow: -3px -3px 7px #ffffff, 3px 3px 6px var(--bgclr2),
+    -3px -3px 5px #ffffff inset, 3px 3px 5px var(--bgclr2) inset;
 }
 
 .price-search-input.ant-input-affix-wrapper:hover,
 .price-search-input.ant-input-affix-wrapper-focused {
   border: none;
-  box-shadow: -3px -3px 7px #ffffff, 3px 3px 6px var(--bgclr2);
+  box-shadow: -3px -3px 7px #ffffff, 3px 3px 6px var(--bgclr2),
+    -3px -3px 5px #ffffff inset, 3px 3px 5px var(--bgclr2) inset;
 }
 
 .price-search-input.ant-input-affix-wrapper:focus-within {
