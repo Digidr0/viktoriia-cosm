@@ -1,6 +1,6 @@
 import PriceTable from "../components/PriceTable";
 import "./prices.css";
-import { Space, Spin, Alert, Button, Input } from "antd";
+import { Spin, Alert, Button, Input } from "antd";
 import { SearchOutlined } from "@ant-design/icons";
 import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
@@ -142,20 +142,6 @@ function Prices() {
 
   return (
     <div className="Prices Page">
-      <Space
-        align="start"
-        size={8}
-        className="price-tooltip"
-        direction="vertical"
-      >
-        <div>
-          Цены на
-          {` ${new Date().toLocaleString("ru", { month: "long" })}
-           ${new Date().getFullYear()}`}{" "}
-
-        </div>
-      </Space>
-
       <div className="price-search">
         <Input
           allowClear
