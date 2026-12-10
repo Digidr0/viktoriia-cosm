@@ -72,3 +72,62 @@
   line-height: 1.35;
   color: #8a8a8a;
 }
+
+/* Search over the price list, styled as a recessed neumorphic field. */
+.price-search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4em;
+  margin: 0.5em auto 1.5em;
+  padding: 0 5%;
+  max-width: 640px;
+}
+
+.price-search-input.ant-input-affix-wrapper {
+  width: 100%;
+  border: none;
+  border-radius: 20px;
+  background: #ffffff;
+  padding: 0.5em 1em;
+  box-shadow: -3px -3px 7px #ffffff, 3px 3px 6px var(--bgclr2);
+}
+
+.price-search-input.ant-input-affix-wrapper:hover,
+.price-search-input.ant-input-affix-wrapper-focused {
+  border: none;
+  box-shadow: -3px -3px 7px #ffffff, 3px 3px 6px var(--bgclr2);
+}
+
+.price-search-input.ant-input-affix-wrapper:focus-within {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.price-search-input .ant-input {
+  background: transparent;
+  font-size: 1rem;
+}
+
+.price-search-icon {
+  color: var(--accent-color);
+}
+
+.price-search-status {
+  margin: 0;
+  font-size: 0.9em;
+  opacity: 0.75;
+}
+
+.price-search-empty {
+  padding: 2em 1em;
+  text-align: center;
+  opacity: 0.75;
+}
+
+@media (max-width: 700px) {
+  .price-search {
+    padding: 0 0.75em;
+    margin-bottom: 1em;
+  }
+}
