@@ -1,4 +1,5 @@
 import "./App.css";
+import { lazy, Suspense } from "react";
 import {
   Routes,
   Route,
@@ -8,14 +9,16 @@ import {
 } from "react-router-dom";
 import Header from "./components/Header";
 import Welcome from "./pages/Welcome";
-import Prices from "./pages/Prices";
-import Promotions from "./pages/Promotions";
-import AdminLogin from "./pages/admin/AdminLogin";
-import AdminDashboard from "./pages/admin/AdminDashboard";
-import { AuthProvider } from "./context/AuthContext";
 import { useOnlineStatus } from "./hooks/useOnlineStatus";
-import { Alert, ConfigProvider, Layout, FloatButton } from "antd";
+import { Alert, ConfigProvider, Layout, FloatButton, Spin } from "antd";
 import ruRU from "antd/locale/ru_RU";
+
+// The whole admin area (Supabase auth, forms, tables, drag-and-drop) is split
+// into its own chunk and only fetched when someone opens /admin.
+const AdminApp = lazy(() => import("./AdminApp"));
+// Catalog pages talk to Supabase, so they load on navigation, not with the landing page.
+const Prices = lazy(() => import("./pages/Prices"));
+const Promotions = lazy(() => import("./pages/Promotions"));
 
 function AppShell() {
   const location = useLocation();
@@ -36,19 +39,45 @@ function AppShell() {
       {!isAdmin ? (
         <Layout style={{ backgroundColor: "transparent " }}>
           <Header />
-          <Routes>
-            <Route path="/welcome" element={<Welcome />} />
-            <Route path="/prices" element={<Prices />} />
-            <Route path="/promotions" element={<Promotions />} />
-            <Route path="/*" element={<Navigate to="/welcome" replace />} />
-          </Routes>
+          <Suspense
+            fallback={
+              <div
+                style={{
+                  display: "grid",
+                  placeItems: "center",
+                  minHeight: "60vh",
+                }}
+              >
+                <Spin size="large" />
+              </div>
+            }
+          >
+            <Routes>
+              <Route path="/welcome" element={<Welcome />} />
+              <Route path="/prices" element={<Prices />} />
+              <Route path="/promotions" element={<Promotions />} />
+              <Route path="/*" element={<Navigate to="/welcome" replace />} />
+            </Routes>
+          </Suspense>
         </Layout>
       ) : (
-        <Routes>
-          <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/admin/*" element={<Navigate to="/admin" replace />} />
-        </Routes>
+        <Suspense
+          fallback={
+            <div
+              style={{
+                display: "grid",
+                placeItems: "center",
+                minHeight: "60vh",
+              }}
+            >
+              <Spin size="large" />
+            </div>
+          }
+        >
+          <Routes>
+            <Route path="/admin/*" element={<AdminApp />} />
+          </Routes>
+        </Suspense>
       )}
       {!isAdmin ? <FloatButton.BackTop /> : null}
     </div>
@@ -82,11 +111,9 @@ function App() {
         },
       }}
     >
-      <AuthProvider>
-        <Router basename={import.meta.env.BASE_URL}>
-          <AppShell />
-        </Router>
-      </AuthProvider>
+      <Router basename={import.meta.env.BASE_URL}>
+        <AppShell />
+      </Router>
     </ConfigProvider>
   );
 }
