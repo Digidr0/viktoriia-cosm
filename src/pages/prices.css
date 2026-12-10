@@ -133,4 +133,33 @@
     margin-bottom: 1em;
     background-color: #ffffff;
   }
+
+  /* Keep the price tables inside the viewport: a slightly smaller cell font,
+     breaking of over-long procedure names, and narrower time/volume/price
+     columns. Two categories ("Уход 2", "Мезотерапия тело") hold words like
+     "стройность+Gold+White" and fixed 100px/120px antd columns that would
+     otherwise push the table past the screen and let the page scroll sideways. */
+  .PriceTable .ant-table-cell {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .PriceTable .ant-table-thead th:first-child,
+  .PriceTable .ant-table-tbody td:first-child {
+    overflow-wrap: anywhere;
+  }
+  .PriceTable .ant-table {
+    table-layout: fixed;
+    width: 100%;
+  }
+  .PriceTable .ant-table colgroup col:not(:first-child) {
+    width: 72px !important;
+  }
+}
+
+/* On very narrow phones the category heading (its title plus the info icon)
+   is what still breaks out of the viewport, so shrink that heading a little. */
+@media (max-width: 357px) {
+  .PriceTable .label {
+    font-size: 1.4em;
+  }
 }
