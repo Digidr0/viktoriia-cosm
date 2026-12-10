@@ -14,7 +14,7 @@
 
 .PriceTable .ant-table {
   background: var(--bgclr);
-  border-radius: 20px;
+  border-radius: 14px;
   box-shadow: -3px -3px 7px #ffffff, 3px 3px 5px var(--bgclr2);
   outline: 1px solid #ffffffaa;
 }
@@ -22,11 +22,22 @@
 .PriceTable .ant-table-container,
 .PriceTable .ant-table-content,
 .PriceTable table {
-  border-radius: 20px;
+  border-radius: 14px;
 }
 
 .PriceTable .ant-table-container {
   overflow: hidden;
+}
+
+/* Grey grid lines: antd's default #f0f0f0 is invisible on the grey table.
+   The vertical separators are logical borders that antd sets with high
+   specificity, so the override needs !important. */
+.PriceTable .ant-table-cell {
+  border-color: #cccccc !important;
+  border-inline-end-color: #cccccc !important;
+}
+.PriceTable .ant-table.ant-table-bordered > .ant-table-container {
+  border-color: #cccccc !important;
 }
 
 /* Darker header row so it stands out from the table body. */
