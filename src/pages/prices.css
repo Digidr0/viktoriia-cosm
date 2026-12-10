@@ -4,6 +4,36 @@
   width: 100%;
   height: 90vh;
 }
+
+/* Match the home page surface: a slightly grey --bgclr, with all the price
+   tables raised off it by the same outer neumorphic shadow used by the home
+   page service blocks (.neu-drop), but without their inner shadow. */
+.Prices.Page {
+  background-color: var(--bgclr);
+}
+
+.PriceTable .ant-table {
+  background: var(--bgclr);
+  border-radius: 20px;
+  box-shadow: -3px -3px 7px #ffffff, 3px 3px 5px var(--bgclr2);
+  outline: 1px solid #ffffffaa;
+}
+
+.PriceTable .ant-table-container,
+.PriceTable .ant-table-content,
+.PriceTable table {
+  border-radius: 20px;
+}
+
+.PriceTable .ant-table-container {
+  overflow: hidden;
+}
+
+/* Darker header row so it stands out from the table body. */
+.PriceTable .ant-table-container .ant-table-thead > tr > th.ant-table-cell {
+  background: var(--bgclr2);
+}
+
 .label {
   font-weight: 800;
   margin: 2em;
@@ -131,7 +161,7 @@
     z-index: 10;
     padding: 0.5em 0.75em;
     margin-bottom: 1em;
-    background-color: #ffffff;
+    background-color: var(--bgclr);
   }
 
   /* Keep the price tables inside the viewport: a slightly smaller cell font,

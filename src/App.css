@@ -19,6 +19,13 @@
   /* filter: invert(1); */
 }
 
+/* The header shares the page surface (a slightly grey --bgclr) instead of
+   antd's default white, so it blends with the content below it. */
+.Header,
+.Header .ant-menu {
+  background-color: var(--bgclr);
+}
+
 @media (max-width: 720px) {
   .Page {
     padding: 0em 1vw 1em 1vw;
