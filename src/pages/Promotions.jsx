@@ -55,7 +55,6 @@ function Promotions() {
 
   return (
     <div className="Promotions Page">
-      <div className="promo-spacer layer1"></div>
       <div className="promo-header-title">Акции и новинки</div>
 
       <div className="promotions main">

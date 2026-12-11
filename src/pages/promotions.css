@@ -3,7 +3,7 @@
   margin: 1em;
 }
 .Promotions {
-  background-color: var(--bgclr);
+  background-color: transparent;
 }
 .promotions.main {
   display: flex;
@@ -118,23 +118,7 @@ video {
   color: var(--clr);
   opacity: 0.5;
 }
-.promo-spacer {
-  position: absolute;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-}
 @media (max-width: 700px) {
-  .Promotions {
-    background-color: transparent !important;
-  }
-  .promo-spacer {
-    display: flex;
-    height: 100vh;
-    background-color: var(--bgclr);
-    left: -2em;
-    width: calc(100% + 2em);
-  }
   .promotion-border {
     line-height: 1em;
     height: 7.5em;

@@ -7,10 +7,17 @@
 
   color-scheme: light dark;
   color: rgba(43, 43, 43, 0.87);
-  /* The page surface is a slightly grey --bgclr, like the header and the
-     content pages. Painting html avoids white showing below short pages
-     (e.g. /prices with an empty search result). */
+  /* Page surface: a slightly grey --bgclr with a subtle dot texture. The dots
+     are a touch darker than the surface. Painting the root (html) covers the
+     area below short pages and behind the transparent content surfaces. */
   background-color: var(--bgclr);
+  background-image:
+    radial-gradient(var(--bgclr2) 15%, transparent 16%),
+    radial-gradient(var(--bgclr2) 15%, transparent 16%),
+    radial-gradient(#d2d2d533 15%, transparent 20%),
+    radial-gradient(#d2d2d533 15%, transparent 20%);
+  background-position: 0 0, 6.5px 6.5px, 0 1px, 6.5px 7.5px;
+  background-size: 13px 13px;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;

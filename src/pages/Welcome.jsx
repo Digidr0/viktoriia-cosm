@@ -64,7 +64,6 @@ function Welcome(props) {
           color: "var(--bg-color)",
         }}
       >
-        <div className="spacer layer1"></div>
         Процедуры
       </Divider>
 

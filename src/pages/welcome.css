@@ -1,14 +1,8 @@
+/* The dotted page surface lives on :root (src/index.css), so the page itself
+   stays transparent and lets it show through. */
 .Welcome.Page {
-  background-color: var(--bgclr);
   position: relative;
   z-index: 3;
-}
-.spacer {
-  display: none;
-  position: absolute;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
 }
 .greeting-text h3 {
   font-size: 2em;
@@ -238,13 +232,6 @@
 
 @media (max-width: 700px) {
 
-  .spacer {
-    display: flex;
-    top: -1em;
-    height: 200vh;
-    left: -2em;
-    width: calc(100% + 2em);
-  }
   .image-container {
     padding: 0.5em;
   }

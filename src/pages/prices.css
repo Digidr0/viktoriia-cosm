@@ -5,11 +5,12 @@
   height: 90vh;
 }
 
-/* Match the home page surface: a slightly grey --bgclr, with all the price
-   tables raised off it by the same outer neumorphic shadow used by the home
-   page service blocks (.neu-drop), but without their inner shadow. */
+/* Match the home page surface, which is painted on :root (src/index.css) as a
+   dotted texture; the price tables are raised off it with the same outer
+   neumorphic shadow used by the home page service blocks (.neu-drop), without
+   their inner shadow. */
 .Prices.Page {
-  background-color: var(--bgclr);
+  background-color: transparent;
 }
 
 .PriceTable .ant-table {

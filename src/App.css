@@ -10,17 +10,10 @@
 .Page {
   padding: 2em 20vw 2em 20vw;
   height: 100%;
-  
-}
-.layer1 {
-  z-index: -1;
-  /* background-image: url(/src/assets/wave-haikei-9-16.svg); */
-  background-image: url(/src/assets/layered-waves-haikei-9-16.svg);
-  /* filter: invert(1); */
 }
 
-/* The header shares the page surface (a slightly grey --bgclr) instead of
-   antd's default white, so it blends with the content below it. */
+/* The header stays a solid grey --bgclr (no dot texture) so it reads clearly
+   against the dotted surface below it, instead of antd's default white. */
 .Header,
 .Header .ant-menu {
   background-color: var(--bgclr);
