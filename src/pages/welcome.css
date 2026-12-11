@@ -235,18 +235,27 @@
   .image-container {
     padding: 0.5em;
   }
-  .Service.component {
-    max-width: 13em;
-  }
+  /* Let the service cards shrink with the viewport. The fixed 500px height from
+     the desktop rule gave them a min-content width of ~364px, so they overflowed
+     the screen edges on phones; LPG, which has no fixed height, never did. */
   .Service.component {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    max-width: 100%;
+    min-width: 0;
+    height: auto;
   }
   .service-containers {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+  }
+  .service-containers > .ant-space-item {
+    min-width: 0;
+  }
+  .Service.component .image-container {
+    height: auto;
+    aspect-ratio: 1 / 1;
   }
   .LpgFeature.component {
     flex-direction: column;
