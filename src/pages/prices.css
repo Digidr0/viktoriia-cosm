@@ -46,6 +46,18 @@
   background: var(--bgclr2);
 }
 
+/* On row hover the cell text (and its description, which otherwise keeps its
+   own grey) takes the orange accent. antd also paints the hovered row a
+   near-white, which reads as a stray band on the grey table, so keep the row
+   background transparent and let only the text change. */
+.PriceTable .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell,
+.PriceTable .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell .service-description {
+  color: var(--accent-color);
+}
+.PriceTable .ant-table-tbody > tr.ant-table-row:hover > td.ant-table-cell {
+  background: transparent;
+}
+
 .label {
   font-weight: 800;
   margin: 2em;
