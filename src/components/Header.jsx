@@ -2,11 +2,11 @@ import { Button, Menu, Space } from "antd";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   CircleArrowDown01Icon,
+  Contact02Icon,
   FireIcon,
-  Home01Icon,
+  Home03Icon,
   LeftToRightListBulletIcon,
   SentIcon,
-  TelephoneIcon,
 } from "@hugeicons/core-free-icons";
 import Icon from "./Icon";
 function Header(props) {
@@ -16,7 +16,7 @@ function Header(props) {
     {
       label: <Link to={`/welcome`}>Главная</Link>,
       key: "/welcome",
-      icon: <Icon icon={Home01Icon} />,
+      icon: <Icon icon={Home03Icon} />,
     },
     {
       label: <Link to={`/prices`}>Прайсы</Link>,
@@ -31,7 +31,7 @@ function Header(props) {
     {
       label: <Link to={`/contacts`}>Контакты</Link>,
       key: "/contacts",
-      icon: <Icon icon={TelephoneIcon} />,
+      icon: <Icon icon={Contact02Icon} />,
     },
     {
       label: (
