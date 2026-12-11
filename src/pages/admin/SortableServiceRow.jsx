@@ -1,6 +1,7 @@
 import { createContext, useContext } from "react";
 import { Button, Dropdown } from "antd";
-import { HolderOutlined, MoreOutlined } from "@ant-design/icons";
+import { DragDropVerticalIcon, MoreHorizontalIcon } from "@hugeicons/core-free-icons";
+import Icon from "../../components/Icon";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
@@ -18,7 +19,7 @@ export function ServiceDragHandle({ row, disabled, onMove, first, last }) {
         disabled={disabled}
         className="service-drag-handle"
         aria-label={`Перетащить услугу «${row.title}»`}
-        icon={<HolderOutlined />}
+        icon={<Icon icon={DragDropVerticalIcon} />}
       />
       <Dropdown
         trigger={["click"]}
@@ -31,7 +32,7 @@ export function ServiceDragHandle({ row, disabled, onMove, first, last }) {
           onClick: ({ key }) => onMove(row.id, key === "up" ? -1 : 1),
         }}
       >
-        <Button type="text" disabled={disabled} icon={<MoreOutlined />} aria-label={`Изменить позицию услуги «${row.title}»`} />
+        <Button type="text" disabled={disabled} icon={<Icon icon={MoreHorizontalIcon} />} aria-label={`Изменить позицию услуги «${row.title}»`} />
       </Dropdown>
     </div>
   );

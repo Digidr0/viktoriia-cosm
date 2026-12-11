@@ -12,7 +12,8 @@ import {
   Table,
   message,
 } from "antd";
-import { DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
+import { Delete02Icon, Edit02Icon, PlusSignIcon } from "@hugeicons/core-free-icons";
+import Icon from "../../components/Icon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { deleteService, loadCatalog, saveService, saveServiceOrder } from "../../api/catalog";
 import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, useSensors } from "@dnd-kit/core";
@@ -280,7 +281,7 @@ function ServicesPanel({ onCategoryChange }) {
         <Space>
           <Button
             size="small"
-            icon={<EditOutlined />}
+            icon={<Icon icon={Edit02Icon} />}
             disabled={reordering}
             onClick={() => openEdit(row)}
           />
@@ -290,7 +291,7 @@ function ServicesPanel({ onCategoryChange }) {
             cancelText="Отмена"
             onConfirm={() => onDelete(row.id)}
           >
-            <Button size="small" danger disabled={reordering} icon={<DeleteOutlined />} />
+            <Button size="small" danger disabled={reordering} icon={<Icon icon={Delete02Icon} />} />
           </Popconfirm>
         </Space>
       ),
@@ -335,7 +336,7 @@ function ServicesPanel({ onCategoryChange }) {
         <div className="right">
           <Button
             type="primary"
-            icon={<PlusOutlined />}
+            icon={<Icon icon={PlusSignIcon} />}
             onClick={openCreate}
             disabled={!categories.length || !online || saving || reordering}
           >

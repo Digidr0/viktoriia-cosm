@@ -1,6 +1,14 @@
 import { Button, Menu, Space } from "antd";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { DownCircleOutlined, UnorderedListOutlined, SendOutlined, FireTwoTone, HomeOutlined, PhoneOutlined } from "@ant-design/icons";
+import {
+  CircleArrowDown01Icon,
+  FireIcon,
+  Home01Icon,
+  LeftToRightListBulletIcon,
+  SentIcon,
+  TelephoneIcon,
+} from "@hugeicons/core-free-icons";
+import Icon from "./Icon";
 function Header(props) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -8,29 +16,29 @@ function Header(props) {
     {
       label: <Link to={`/welcome`}>Главная</Link>,
       key: "/welcome",
-      icon: <HomeOutlined />,
+      icon: <Icon icon={Home01Icon} />,
     },
     {
       label: <Link to={`/prices`}>Прайсы</Link>,
       key: "/prices",
-      icon: <UnorderedListOutlined />,
+      icon: <Icon icon={LeftToRightListBulletIcon} />,
     },
     {
       label: <Link to={`/promotions`}>Новое</Link>,
       key: "/promotions",
-      icon: <FireTwoTone twoToneColor="#ffa962" />,
+      icon: <Icon icon={FireIcon} color="#ffa962" />,
     },
     {
       label: <Link to={`/contacts`}>Контакты</Link>,
       key: "/contacts",
-      icon: <PhoneOutlined />,
+      icon: <Icon icon={TelephoneIcon} />,
     },
     {
       label: (
         <Space>
           <Button
             type="primary"
-            icon={<SendOutlined />}
+            icon={<Icon icon={SentIcon} />}
             onClick={() => navigate("/contacts")}
           >
             Записаться
@@ -47,7 +55,7 @@ function Header(props) {
         mode="horizontal"
         items={items}
         style={{ display: "flex", justifyContent: "space-evenly", borderBottom: "none"}}
-        overflowedIndicator={<DownCircleOutlined />}
+        overflowedIndicator={<Icon icon={CircleArrowDown01Icon} />}
       />
     </div>
   );

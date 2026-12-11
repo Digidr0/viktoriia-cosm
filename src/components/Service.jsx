@@ -1,6 +1,7 @@
 import { HashLink as Link } from "react-router-hash-link";
 import "../pages/welcome.css";
-import { MenuUnfoldOutlined } from "@ant-design/icons";
+import { Menu01Icon } from "@hugeicons/core-free-icons";
+import Icon from "./Icon";
 import ContentImage from "./ContentImage";
 
 function Service(props) {
@@ -28,7 +29,7 @@ function Service(props) {
         {props.anchor && (
           <Link to={"/prices#" + props.anchor} className="accent-btn neu-drop">
               подробнее
-              <MenuUnfoldOutlined />
+              <Icon icon={Menu01Icon} />
           </Link>
         )}
       </div>

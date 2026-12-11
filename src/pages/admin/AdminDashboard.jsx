@@ -1,5 +1,6 @@
 import { Alert, Button, Spin, Tabs, message } from "antd";
-import { LogoutOutlined } from "@ant-design/icons";
+import { Logout01Icon } from "@hugeicons/core-free-icons";
+import Icon from "../../components/Icon";
 import { useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -60,7 +61,7 @@ function AdminDashboard() {
             <Link to="/welcome">
               <Button>На сайт</Button>
             </Link>
-            <Button icon={<LogoutOutlined />} onClick={() => signOut()}>
+            <Button icon={<Icon icon={Logout01Icon} />} onClick={() => signOut()}>
               Выйти
             </Button>
           </div>

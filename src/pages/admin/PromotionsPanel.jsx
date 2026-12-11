@@ -12,7 +12,8 @@ import {
   Table,
   message,
 } from "antd";
-import { DeleteOutlined, EditOutlined, PlusOutlined } from "@ant-design/icons";
+import { Delete02Icon, Edit02Icon, PlusSignIcon } from "@hugeicons/core-free-icons";
+import Icon from "../../components/Icon";
 import { useEffect, useRef, useState } from "react";
 import { deletePromotion, listPromotions, savePromotion } from "../../api/promotions";
 import { formatUpdatedAt } from "./slugify";
@@ -180,7 +181,7 @@ function PromotionsPanel() {
         <Space>
           <Button
             size="small"
-            icon={<EditOutlined />}
+            icon={<Icon icon={Edit02Icon} />}
             onClick={() => openEdit(row)}
           />
           <Popconfirm
@@ -189,7 +190,7 @@ function PromotionsPanel() {
             cancelText="Отмена"
             onConfirm={() => onDelete(row.id)}
           >
-            <Button size="small" danger icon={<DeleteOutlined />} />
+            <Button size="small" danger icon={<Icon icon={Delete02Icon} />} />
           </Popconfirm>
         </Space>
       ),
@@ -207,7 +208,7 @@ function PromotionsPanel() {
           <span style={{ opacity: 0.65 }}>{rows.length} шт.</span>
         </div>
         <div className="right">
-          <Button type="primary" icon={<PlusOutlined />} onClick={openCreate} disabled={!online || saving}>
+          <Button type="primary" icon={<Icon icon={PlusSignIcon} />} onClick={openCreate} disabled={!online || saving}>
             Добавить
           </Button>
         </div>

@@ -1,7 +1,8 @@
 import PriceTable from "../components/PriceTable";
 import "./prices.css";
 import { Spin, Alert, Button, Input } from "antd";
-import { SearchOutlined } from "@ant-design/icons";
+import { Search01Icon } from "@hugeicons/core-free-icons";
+import Icon from "../components/Icon";
 import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { loadCatalog } from "../api/catalog";
@@ -149,7 +150,7 @@ function Prices() {
           className="price-search-input"
           aria-label="Поиск по услугам"
           placeholder={isWide ? "Найти процедуру — например, массаж или пилинг" : "Найти процедуру"}
-          prefix={<SearchOutlined className="price-search-icon" aria-hidden="true" />}
+          prefix={<Icon icon={Search01Icon} className="price-search-icon" aria-hidden="true" />}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />

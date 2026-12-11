@@ -1,5 +1,6 @@
 import { Table, Tooltip } from "antd";
-import { InfoCircleFilled } from "@ant-design/icons";
+import { InformationCircleIcon } from "@hugeicons/core-free-icons";
+import Icon from "./Icon";
 import { useMemo } from "react";
 
 function formatPrice(value) {
@@ -80,7 +81,7 @@ function PriceTable({ name, slug, description, subtitle, services = [] }) {
             <h3 className="label">{name}</h3>
             {description ? (
               <Tooltip color="#fa8072" placement="topLeft" title={description}>
-                <InfoCircleFilled
+                <Icon icon={InformationCircleIcon}
                   style={{ fontSize: "1.5em", margin: -10, padding: 10 }}
                 />
               </Tooltip>

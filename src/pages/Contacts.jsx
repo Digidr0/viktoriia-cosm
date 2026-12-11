@@ -1,9 +1,10 @@
 import { Divider } from "antd";
-import { SendOutlined, WhatsAppOutlined } from "@ant-design/icons";
+import { TelegramIcon, WhatsappIcon } from "@hugeicons/core-free-icons";
+import Icon from "../components/Icon";
 import "./contacts.css";
 
-// MAX (max.ru) has no icon in @ant-design/icons, so use a simple inline mark.
-// Swap the path here if a official logo asset is added later.
+// MAX (max.ru) has no icon in @hugeicons/core-free-icons, so use a simple
+// inline mark. Swap the path here if an official logo asset is added later.
 function MaxIcon() {
   return (
     <svg
@@ -24,20 +25,20 @@ function MaxIcon() {
   );
 }
 
-// Booking contacts. Kept off the header menu for now. Icon colours are the
-// official brand colours: Telegram #24A1DE, WhatsApp #25D366, MAX #8F3FFF.
+// Booking contacts. Icon colours are the official brand colours:
+// Telegram #24A1DE, WhatsApp #25D366, MAX #8F3FFF.
 const CONTACTS = [
   {
     key: "telegram",
     label: "Telegram",
-    icon: <SendOutlined />,
+    icon: <Icon icon={TelegramIcon} />,
     href: "https://t.me/V_kosmy",
     color: "#24A1DE",
   },
   {
     key: "whatsapp",
     label: "WhatsApp",
-    icon: <WhatsAppOutlined />,
+    icon: <Icon icon={WhatsappIcon} />,
     href: "https://wa.me/79117688482",
     color: "#25D366",
   },

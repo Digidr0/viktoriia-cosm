@@ -1,5 +1,6 @@
 import { Alert, Button, Form, Input, Typography } from "antd";
-import { LockOutlined, MailOutlined } from "@ant-design/icons";
+import { LockIcon, Mail01Icon } from "@hugeicons/core-free-icons";
+import Icon from "../../components/Icon";
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
@@ -54,7 +55,7 @@ function AdminLogin() {
           >
             <Input
               size="large"
-              prefix={<MailOutlined />}
+              prefix={<Icon icon={Mail01Icon} />}
               placeholder="admin@..."
               autoComplete="username"
             />
@@ -67,7 +68,7 @@ function AdminLogin() {
           >
             <Input.Password
               size="large"
-              prefix={<LockOutlined />}
+              prefix={<Icon icon={LockIcon} />}
               placeholder="••••••••"
               autoComplete="current-password"
             />
