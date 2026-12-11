@@ -1,21 +1,18 @@
-/* The dotted page surface lives on :root (src/index.css), so the page itself
-   stays transparent and lets it show through. */
+/* One shared column width for the subtitle, the contact buttons, the divider
+   and the roadmap card, so their edges line up. 28em keeps the roadmap text
+   at a comfortable 45-50 characters per line. */
 .Contacts.Page {
   background-color: transparent;
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.contacts-back {
-  align-self: flex-start;
-  color: var(--clr);
+  --contacts-col: 28em;
 }
 
 .contacts-block {
   width: 100%;
-  max-width: 30em;
-  margin-top: 1em;
+  max-width: var(--contacts-col);
+  margin-top: 2em;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -33,7 +30,7 @@
   margin: 0.75em 0 0;
   font-size: 1em;
   line-height: 1.5;
-  opacity: 0.8;
+  color: var(--clr);
 }
 
 .contacts-divider.ant-divider {
@@ -50,6 +47,7 @@
   flex-direction: column;
   gap: 1em;
   width: 100%;
+  margin-top: 1.5em;
 }
 
 .contact-btn.neu-drop {
@@ -86,19 +84,121 @@
 .contact-icon {
   display: flex;
   font-size: 1.3em;
-  color: var(--accent-color);
 }
 
 .contact-label {
   flex: 1;
 }
 
+.contacts-divider.ant-divider {
+  border-block-start-color: var(--bgclr2);
+  opacity: 1;
+  margin: 2em 0 1.5em;
+  min-width: 0;
+  width: 100%;
+  max-width: var(--contacts-col);
+}
+
+/* The divider above the card provides the separation. */
+.contacts-process.neu-drop {
+  width: 100%;
+  max-width: var(--contacts-col);
+  margin-top: 0;
+  padding: 1.5em 1.75em;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.contacts-process-title {
+  margin: 0 0 1.25em;
+  font-size: 1.35em;
+  font-weight: 800;
+  text-align: center;
+}
+
+.contacts-roadmap {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.roadmap-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.5em 1fr;
+  gap: 0.9em;
+  padding-bottom: 1.4em;
+}
+
+/* The connector runs from each marker down to the next one, and stops at the
+   last step so the line does not trail off the block. --bgclr2 is too faint on
+   the grey surface to read as a timeline, so use a slightly darker grey. */
+.roadmap-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 1.4em;
+  left: 0.62em;
+  bottom: 0;
+  width: 2px;
+  background: #c4c4c8;
+}
+
+.roadmap-marker {
+  position: relative;
+  z-index: 1;
+  width: 1.25em;
+  height: 1.25em;
+  margin-top: 0.15em;
+  border-radius: 50%;
+  background: var(--bgclr);
+  border: 2px solid var(--accent-color);
+  box-shadow: -1px -1px 3px #ffffff, 1px 1px 3px var(--bgclr2);
+}
+
+.roadmap-title {
+  margin: 0 0 0.35em;
+  font-size: 1.15em;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.roadmap-text {
+  margin: 0;
+  font-size: 0.95em;
+  line-height: 1.55;
+  color: var(--clr);
+}
+
 @media (max-width: 700px) {
-  .Contacts.Page {
-    padding-top: 0.5em;
+  .contacts-block {
+    margin-top: 0.5em;
   }
 
   .contacts-title {
     font-size: 2em;
+  }
+
+  /* Larger targets on phones: bigger text, icon and padding so each button is
+     easy to tap. */
+  .contact-btn.neu-drop {
+    font-size: 1.5em;
+    padding: 1em 1.1em;
+    gap: 0.6em;
+  }
+
+  .contact-icon {
+    font-size: 1.4em;
+  }
+
+  .contacts-process.neu-drop {
+    padding: 1.25em 1.15em;
+  }
+
+  .roadmap-title {
+    font-size: 1.2em;
+  }
+
+  .roadmap-text {
+    font-size: 1em;
   }
 }
