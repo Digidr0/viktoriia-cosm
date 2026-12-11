@@ -7,7 +7,10 @@
 
   color-scheme: light dark;
   color: rgba(43, 43, 43, 0.87);
-  background-color: #ffffff;
+  /* The page surface is a slightly grey --bgclr, like the header and the
+     content pages. Painting html avoids white showing below short pages
+     (e.g. /prices with an empty search result). */
+  background-color: var(--bgclr);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
