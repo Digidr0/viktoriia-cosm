@@ -19,6 +19,7 @@ const AdminApp = lazy(() => import("./AdminApp"));
 // Catalog pages talk to Supabase, so they load on navigation, not with the landing page.
 const Prices = lazy(() => import("./pages/Prices"));
 const Promotions = lazy(() => import("./pages/Promotions"));
+const Contacts = lazy(() => import("./pages/Contacts"));
 
 function AppShell() {
   const location = useLocation();
@@ -56,6 +57,7 @@ function AppShell() {
               <Route path="/welcome" element={<Welcome />} />
               <Route path="/prices" element={<Prices />} />
               <Route path="/promotions" element={<Promotions />} />
+              <Route path="/contacts" element={<Contacts />} />
               <Route path="/*" element={<Navigate to="/welcome" replace />} />
             </Routes>
           </Suspense>

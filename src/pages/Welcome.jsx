@@ -1,5 +1,6 @@
 import { Button, Divider, Space } from "antd";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Service from "../components/Service";
 import LpgFeature from "../components/LpgFeature";
 import ContentImage from "../components/ContentImage";
@@ -27,6 +28,7 @@ function useWideLayout() {
 
 function Welcome(props) {
   const isWide = useWideLayout();
+  const navigate = useNavigate();
 
   return (
     <div className="Welcome Page">
@@ -40,7 +42,7 @@ function Welcome(props) {
           </p>
           <Button
             type="primary"
-            onClick={() => window.open("https://t.me/V_kosmy")}
+            onClick={() => navigate("/contacts")}
           >
             Записаться прямо сейчас
           </Button>

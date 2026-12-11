@@ -1,0 +1,104 @@
+/* The dotted page surface lives on :root (src/index.css), so the page itself
+   stays transparent and lets it show through. */
+.Contacts.Page {
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contacts-back {
+  align-self: flex-start;
+  color: var(--clr);
+}
+
+.contacts-block {
+  width: 100%;
+  max-width: 30em;
+  margin-top: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.contacts-title {
+  margin: 0;
+  font-size: 2.4em;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.contacts-subtitle {
+  margin: 0.75em 0 0;
+  font-size: 1em;
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.contacts-divider.ant-divider {
+  border-block-start-color: var(--accent-color);
+  opacity: 0.6;
+  margin: 1.5em 0;
+  min-width: 0;
+  width: 60%;
+}
+
+/* Three raised neumorphic buttons, like the home page service cards. */
+.contacts-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  width: 100%;
+}
+
+.contact-btn.neu-drop {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  width: 100%;
+  padding: 1em 1.25em;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.05em;
+  font-weight: 600;
+  color: var(--clr);
+  text-align: left;
+  transition: color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.contact-btn.neu-drop:hover,
+.contact-btn.neu-drop:focus-visible {
+  color: var(--accent-color);
+}
+
+.contact-btn.neu-drop:active {
+  box-shadow: -3px -3px 5px #ffffff inset, 3px 3px 5px var(--bgclr2) inset;
+}
+
+.contact-btn.neu-drop:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.contact-icon {
+  display: flex;
+  font-size: 1.3em;
+  color: var(--accent-color);
+}
+
+.contact-label {
+  flex: 1;
+}
+
+@media (max-width: 700px) {
+  .Contacts.Page {
+    padding-top: 0.5em;
+  }
+
+  .contacts-title {
+    font-size: 2em;
+  }
+}
