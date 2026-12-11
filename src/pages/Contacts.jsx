@@ -108,7 +108,7 @@ function Contacts() {
           {STEPS.map((step) => (
             <li className="roadmap-step" key={step.title}>
               <span className="roadmap-marker" aria-hidden="true" />
-              <div className="roadmap-content">
+              <div className="roadmap-content neu-inner">
                 <h3 className="roadmap-title">{step.title}</h3>
                 <p className="roadmap-text">{step.text}</p>
               </div>

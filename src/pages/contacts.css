@@ -143,6 +143,8 @@
   background: #c4c4c8;
 }
 
+/* Raised markers: the same outer neumorphic shadow as .neu-drop, scaled down
+   for a ~20px dot so it stays legible without a blurry halo. */
 .roadmap-marker {
   position: relative;
   z-index: 1;
@@ -152,7 +154,7 @@
   border-radius: 50%;
   background: var(--bgclr);
   border: 2px solid var(--accent-color);
-  box-shadow: -1px -1px 3px #ffffff, 1px 1px 3px var(--bgclr2);
+  box-shadow: -2px -2px 5px #ffffff, 2px 2px 5px var(--bgclr2);
 }
 
 .roadmap-title {
@@ -160,6 +162,12 @@
   font-size: 1.15em;
   font-weight: 700;
   line-height: 1.25;
+}
+
+/* Recessed container per step, matching .neu-inner used elsewhere. */
+.roadmap-content.neu-inner {
+  padding: 0.7em 0.9em;
+  border-radius: 10px;
 }
 
 .roadmap-text {
