@@ -178,12 +178,35 @@
     font-size: 2em;
   }
 
-  /* Larger targets on phones: bigger text, icon and padding so each button is
-     easy to tap. */
+  /* Phones: shorter pill-shaped buttons, a touch wider gap, centred in the
+     column. Keep the font size so "Телеграм" stays legible inside the pill. */
+  .contacts-links {
+    gap: 1.5em;
+    align-items: center;
+  }
+
   .contact-btn.neu-drop {
+    position: relative;
+    width: min(100%, 260px);
+    justify-content: center;
     font-size: 1.5em;
-    padding: 1em 1.1em;
+    padding: 0.7em 1.2em;
     gap: 0.6em;
+    border-radius: 999px;
+  }
+
+  /* Centred content in the pill: let the label take only its natural width. */
+  .contact-btn.neu-drop .contact-label {
+    flex: 0 1 auto;
+  }
+
+  /* Invisible, larger tap target. The pill is small, so extend the hit area
+     beyond it; pseudo-elements are hit-tested as part of the link, so a press
+     anywhere in this box opens the contact. */
+  .contact-btn.neu-drop::before {
+    content: "";
+    position: absolute;
+    inset: -0.5em -1.2em;
   }
 
   .contact-icon {
