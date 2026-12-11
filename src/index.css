@@ -12,10 +12,10 @@
      area below short pages and behind the transparent content surfaces. */
   background-color: var(--bgclr);
   background-image:
-    radial-gradient(var(--bgclr2) 15%, transparent 16%),
-    radial-gradient(var(--bgclr2) 15%, transparent 16%),
-    radial-gradient(#d2d2d533 15%, transparent 20%),
-    radial-gradient(#d2d2d533 15%, transparent 20%);
+    radial-gradient(var(--dotclr) 15%, transparent 16%),
+    radial-gradient(var(--dotclr) 15%, transparent 16%),
+    radial-gradient(#e5e6e633 15%, transparent 20%),
+    radial-gradient(#e5e6e633 15%, transparent 20%);
   background-position: 0 0, 6.5px 6.5px, 0 1px, 6.5px 7.5px;
   background-size: 13px 13px;
 
@@ -32,6 +32,9 @@
   --clr: #656565;
   --bgclr: #edeeee;
   --bgclr2: #d2d2d5;
+  /* Dot texture on the page surface: only a touch darker than --bgclr so the
+     dots stay subtle. */
+  --dotclr: #e5e6e6;
   color: var(--clr);
 }
 *::selection {
