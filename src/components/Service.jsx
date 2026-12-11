@@ -21,10 +21,10 @@ function Service(props) {
       </div>
       <div className="description">
         <div className="label-container neu-inner">
-          <span className="image-label" to="/prices">
+          <div className="image-label">
             {props.text}
-          <p className="image-description">{props.descripion}</p>
-          </span>
+            <p className="image-description">{props.descripion}</p>
+          </div>
         </div>
         {props.anchor && (
           <Link to={"/prices#" + props.anchor} className="accent-btn neu-drop">

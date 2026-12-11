@@ -9,7 +9,7 @@
   font-weight: 400;
 }
 .greeting-text h1 {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 3em;
   margin-left: -5px;
 }
@@ -126,7 +126,7 @@
 }
 
 .lpg-title {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 1.4rem;
   line-height: 1.1;
 }
@@ -178,7 +178,11 @@
   margin-top: 0.5em;
   max-width: 20em;
   height: 500px;
-  font-size: 2em;
+  /* 1.75rem = 28px on desktop, the same size the old `2em` resolved to when
+     the card inherited antd's fixed 14px. Using rem ties the card's em-derived
+     text to the root font-size, so it shrinks on phones exactly like the LPG
+     block (which is rem-based) instead of staying frozen at the desktop size. */
+  font-size: 1.75rem;
   gap: 0.5em;
 }
 .description {
@@ -220,7 +224,7 @@
   padding: 0.5em 1em;
 }
 .image-label {
-  font-weight: 800;
+  font-weight: 700;
   font-size: 0.7em;
   line-height: 0.9em;
 }
@@ -270,6 +274,17 @@
   }
   .lpg-info {
     padding: 0.5em;
+  }
+  /* The list drops to 0.92rem of a 12px root = ~11px on phones, which is below
+     comfortable reading size. 1.08rem ≈ 13px keeps it legible. */
+  .lpg-list {
+    font-size: 1.08rem;
+  }
+  /* On phones the service card base is 21px (1.75rem), so the description, which
+     is nested in the 0.7em name, would fall to ~10px. Bring it back to ~13px so
+     it reads at the same scale as the LPG body text. */
+  .image-description {
+    font-size: 0.9em;
   }
   .lpg-columns {
     grid-template-columns: 1fr;
