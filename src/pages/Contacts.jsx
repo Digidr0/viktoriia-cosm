@@ -1,29 +1,11 @@
 import { Divider } from "antd";
-import { TelegramIcon, WhatsappIcon } from "@hugeicons/core-free-icons";
+import {
+  PoliceCapIcon,
+  TelegramIcon,
+  WhatsappIcon,
+} from "@hugeicons/core-free-icons";
 import Icon from "../components/Icon";
 import "./contacts.css";
-
-// MAX (max.ru) has no icon in @hugeicons/core-free-icons, so use a simple
-// inline mark. Swap the path here if an official logo asset is added later.
-function MaxIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="1em"
-      height="1em"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <path d="M7 16.5V8l5 4 5-4v8.5" />
-    </svg>
-  );
-}
 
 // Booking contacts. Icon colours are the official brand colours:
 // Telegram #24A1DE, WhatsApp #25D366, MAX #8F3FFF.
@@ -45,7 +27,7 @@ const CONTACTS = [
   {
     key: "max",
     label: "MAX",
-    icon: <MaxIcon />,
+    icon: <Icon icon={PoliceCapIcon} />,
     href: "https://max.ru/u/f9LHodD0cOIRyp9fiyFG8NFX-OK6VNe94mwvSs1QvN0t-bngC3A1CN7y2pg",
     color: "#8F3FFF",
   },
